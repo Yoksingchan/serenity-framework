@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Serenity 投资研究框架 · 全景分析</title>
+<style>
+/* ============================================================
+   CSS CUSTOM PROPERTIES & RESET
+   ============================================================ */
+:root {
+  --bg: #0d1117; --card: #161b22; --border: #30363d;
+  --text: #e6edf3; --muted: #8b949e;
+  --blue: #58a6ff; --green: #3fb950; --red: #f85149;
+  --yellow: #d2991d; --purple: #a371f7; --cyan: #39d2c0;
+  --orange: #d2691d;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.7; font-size: 15px;
+}
+
+/* ============================================================
+   TYPOGRAPHY
+   ============================================================ */
+h2{font-size:1.7em;font-weight:800;margin-bottom:6px}
+h3{font-size:1.25em;font-weight:700;margin-bottom:12px;color:var(--blue)}
+h4{font-size:1.05em;font-weight:600;margin-bottom:8px}
+p{margin-bottom:12px;color:var(--muted)}
+strong{color:var(--text)}
+a{color:var(--blue);text-decoration:none}
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.container{max-width:1100px;margin:0 auto;padding:24px 20px}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  background: linear-gradient(160deg, #0d1117 0%, #111d2e 40%, #0d1a28 70%, #0d1117 100%);
+  border-bottom: 2px solid var(--border); padding: 56px 20px 44px; text-align: center;
+}
+.hero h1{
+  font-size: 2.8em; font-weight: 900;
+  background: linear-gradient(135deg, #58a6ff, #a371f7, #39d2c0);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  margin-bottom: 6px; letter-spacing: 2px;
+}
+.hero .sub{color:var(--muted);font-size:1.1em;margin-bottom:4px}
+.hero .kpi{display:flex;justify-content:center;gap:50px;margin-top:28px;flex-wrap:wrap}
+.hero .kpi-item{text-align:center}
+.hero .kpi-num{font-size:2.4em;font-weight:900;background:linear-gradient(135deg,#3fb950,#39d2c0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero .kpi-label{color:var(--muted);font-size:.85em;margin-top:2px}
+
+/* ============================================================
+   PART HEADERS (四大篇章)
+   ============================================================ */
+.part{
+  margin: 50px 0 20px;
+  padding: 18px 24px;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+}
+.part::before{
+  content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  opacity: .08; border-radius: 12px;
+}
+.part-1{border:1px solid rgba(88,166,255,.3)}  .part-1::before{background:var(--blue)}
+.part-2{border:1px solid rgba(163,113,247,.3)} .part-2::before{background:var(--purple)}
+.part-3{border:1px solid rgba(248,81,73,.3)}   .part-3::before{background:var(--red)}
+.part-4{border:1px solid rgba(63,185,80,.3)}   .part-4::before{background:var(--green)}
+.part .part-label{
+  font-size:.8em;font-weight:700;letter-spacing:3px;margin-bottom:4px;
+  position:relative;z-index:1;
+}
+.part-1 .part-label{color:var(--blue)}
+.part-2 .part-label{color:var(--purple)}
+.part-3 .part-label{color:var(--red)}
+.part-4 .part-label{color:var(--green)}
+.part .part-title{font-size:1.6em;font-weight:800;position:relative;z-index:1}
+.part .part-desc{color:var(--muted);font-size:.9em;margin-top:4px;position:relative;z-index:1}
+
+/* ============================================================
+   SECTIONS
+   ============================================================ */
+.sec{margin:36px 0}
+.sec-title{
+  font-size:1.3em;font-weight:700;margin-bottom:16px;
+  padding-bottom:8px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:8px;
+}
+.sec-title .num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:28px;height:28px;border-radius:6px;font-size:.8em;font-weight:800;flex-shrink:0;
+  background:rgba(88,166,255,.15);color:var(--blue);
+}
+
+/* ============================================================
+   CARDS
+   ============================================================ */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.grid5{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+
+.card{
+  background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:20px;transition:.15s;
+}
+.card:hover{border-color:var(--blue)}
+.card h4{color:var(--blue);margin-bottom:8px;font-size:1em}
+.card p,.card li{color:var(--muted);font-size:.9em}
+.card ul,.card ol{padding-left:20px;margin-bottom:8px}
+.card li{margin-bottom:5px}
+
+/* Factor cards */
+.fc{
+  background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:20px 16px;text-align:center;transition:.15s;position:relative;overflow:hidden;
+}
+.fc:hover{border-color:var(--blue);transform:translateY(-3px)}
+.fc .fc-num{
+  position:absolute;top:0;right:10px;font-size:2.6em;font-weight:900;
+  color:rgba(88,166,255,.06);line-height:1;
+}
+.fc .fc-icon{font-size:1.6em;margin-bottom:8px}
+.fc h4{color:var(--blue);font-size:.95em;margin-bottom:4px}
+.fc .fc-en{color:var(--muted);font-size:.75em;margin-bottom:6px;font-style:italic}
+.fc p{color:var(--muted);font-size:.82em}
+
+/* Step detail cards */
+.step-detail{
+  background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:22px 20px;margin-bottom:14px;
+  border-left:3px solid var(--blue);
+  display:grid;grid-template-columns:60px 1fr;gap:16px;align-items:start;
+}
+.step-detail .sd-num{
+  width:50px;height:50px;border-radius:50%;
+  background:rgba(88,166,255,.12);border:2px solid var(--blue);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3em;font-weight:900;color:var(--blue);flex-shrink:0;
+}
+.step-detail .sd-body h4{color:var(--text);margin-bottom:4px;font-size:1.05em}
+.step-detail .sd-body .sd-question{
+  color:var(--blue);font-size:.88em;margin-bottom:8px;font-style:italic;
+}
+.step-detail .sd-body .sd-row{display:grid;grid-template-columns:80px 1fr;gap:8px;margin-bottom:3px}
+.step-detail .sd-body .sd-row .sd-label{color:var(--cyan);font-size:.82em;font-weight:600}
+.step-detail .sd-body .sd-row .sd-val{color:var(--muted);font-size:.85em}
+
+/* Bottleneck cards */
+.bn{
+  background:var(--card);border:1px solid var(--border);
+  border-left:4px solid var(--blue);border-radius:0 10px 10px 0;
+  padding:20px;transition:.15s;display:flex;gap:16px;align-items:flex-start;
+}
+.bn:hover{transform:translateX(4px)}
+.bn .bn-num{
+  font-size:2.2em;font-weight:900;color:var(--blue);opacity:.3;
+  flex-shrink:0;line-height:1;
+}
+.bn h4{color:var(--text);margin-bottom:3px}
+.bn .bn-co{color:var(--green);font-weight:600;margin-bottom:4px;font-size:.92em}
+.bn .bn-det{color:var(--muted);font-size:.88em}
+
+/* ============================================================
+   SVG WRAPPER
+   ============================================================ */
+.svg-wrap{
+  background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:24px 16px;overflow-x:auto;margin-bottom:18px;
+  display:flex;justify-content:center;
+}
+.svg-wrap svg{max-width:100%;height:auto}
+
+/* ============================================================
+   TABLES
+   ============================================================ */
+.tbl{width:100%;border-collapse:collapse;margin:16px 0;font-size:.9em}
+.tbl th,.tbl td{padding:12px 16px;text-align:left;border:1px solid var(--border)}
+.tbl th{background:var(--card);color:var(--blue);font-weight:700}
+.tbl td{color:var(--muted)}
+.tbl .winner td{color:var(--green);font-weight:500}
+
+/* ============================================================
+   RISK CARDS
+   ============================================================ */
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.rh{background:rgba(248,81,73,.06);border:1px solid rgba(248,81,73,.25);border-radius:10px;padding:18px}
+.rh h4{color:var(--red);margin-bottom:6px}
+.rh p{color:var(--muted);font-size:.88em}
+.rm{background:rgba(210,153,29,.06);border:1px solid rgba(210,153,29,.25);border-radius:10px;padding:18px}
+.rm h4{color:var(--yellow);margin-bottom:6px}
+.rm p{color:var(--muted);font-size:.88em}
+.rg{background:rgba(63,185,80,.06);border:1px solid rgba(63,185,80,.25);border-radius:10px;padding:18px}
+.rg h4{color:var(--green);margin-bottom:6px}
+.rg p{color:var(--muted);font-size:.88em}
+
+/* ============================================================
+   TIMELINE
+   ============================================================ */
+.tl{position:relative;padding-left:32px}
+.tl::before{content:'';position:absolute;left:12px;top:0;bottom:0;width:2px;background:var(--border)}
+.tl-item{
+  position:relative;margin-bottom:18px;padding:16px 20px;
+  background:var(--card);border:1px solid var(--border);border-radius:10px;
+}
+.tl-item::before{
+  content:'';position:absolute;left:-26px;top:22px;
+  width:10px;height:10px;border-radius:50%;
+  background:var(--blue);border:2px solid var(--bg);
+}
+.tl-item .tld{color:var(--blue);font-weight:700;font-size:.85em;margin-bottom:4px}
+.tl-item .tlt{font-weight:600;margin-bottom:3px}
+.tl-item .tlc{color:var(--muted);font-size:.88em}
+
+/* ============================================================
+   BLOCKQUOTE
+   ============================================================ */
+.bq{
+  background:var(--card);border-left:4px solid var(--green);border-radius:0 8px 8px 0;
+  padding:18px 22px;margin:18px 0;font-style:italic;color:var(--text);
+  font-size:1.05em;
+}
+.bq-purple{border-left-color:var(--purple)}
+.bq-red{border-left-color:var(--red)}
+
+/* ============================================================
+   LAYER THINKING
+   ============================================================ */
+.layers{display:flex;flex-direction:column;gap:0;max-width:700px;margin:0 auto}
+.lyr{
+  display:flex;align-items:center;gap:20px;padding:18px 22px;
+  border:1px solid var(--border);transition:.15s;
+}
+.lyr:first-child{border-radius:10px 10px 0 0}
+.lyr:last-child{border-radius:0 0 10px 10px}
+.lyr:hover{transform:scale(1.02)}
+.l1{background:rgba(88,166,255,.03)}.l2{background:rgba(163,113,247,.03)}.l3{background:rgba(63,185,80,.03)}
+.lyr .lv{font-size:1.2em;font-weight:900;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.l1 .lv{background:rgba(88,166,255,.15);color:var(--blue)}
+.l2 .lv{background:rgba(163,113,247,.15);color:var(--purple)}
+.l3 .lv{background:rgba(63,185,80,.15);color:var(--green)}
+.lyr h4{color:var(--text);margin-bottom:2px}
+.lyr p{color:var(--muted);font-size:.88em}
+
+/* ============================================================
+   EVIDENCE PYRAMID (CSS)
+   ============================================================ */
+.evidence-pyramid{display:flex;flex-direction:column;align-items:center;gap:0;margin:20px 0}
+.ev-l1{
+  width:100%;max-width:700px;background:rgba(63,185,80,.06);
+  border:1px solid rgba(63,185,80,.3);border-radius:10px;padding:20px 24px;text-align:center;
+}
+.ev-l2{
+  width:85%;max-width:600px;background:rgba(210,153,29,.04);
+  border:1px solid rgba(210,153,29,.2);border-radius:10px;padding:18px 22px;text-align:center;
+  margin-top:-1px;
+}
+.ev-l3{
+  width:70%;max-width:500px;background:rgba(139,148,158,.04);
+  border:1px solid rgba(139,148,158,.15);border-radius:10px;padding:16px 20px;text-align:center;
+  margin-top:-1px;
+}
+.ev-l1 h4{color:var(--green);margin-bottom:6px}
+.ev-l2 h4{color:var(--yellow);margin-bottom:6px}
+.ev-l3 h4{color:var(--muted);margin-bottom:6px}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.foot{
+  text-align:center;padding:32px 20px;border-top:2px solid var(--border);
+  color:var(--muted);font-size:.82em;margin-top:40px;
+}
+.foot a{color:var(--blue)}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media(max-width:768px){
+  .hero h1{font-size:1.7em;letter-spacing:0}
+  .hero .kpi{gap:20px}
+  .hero .kpi-num{font-size:1.5em}
+  .part .part-title{font-size:1.3em}
+  .grid2{grid-template-columns:1fr}
+  .step-detail{grid-template-columns:1fr}
+  .step-detail .sd-num{width:36px;height:36px;font-size:1em}
+  .step-detail .sd-body .sd-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ================================================================================== -->
+<!-- HERO -->
+<!-- ================================================================================== -->
+<div class="hero">
+  <h1>Serenity 投资研究框架</h1>
+  <div class="sub">@aleabitoreddit · Chokepoint Theory · 供应链逆向工程</div>
+  <div class="kpi">
+    <div class="kpi-item"><div class="kpi-num">22,562%</div><div class="kpi-label">两年累计收益</div></div>
+    <div class="kpi-item"><div class="kpi-num">57万+</div><div class="kpi-label">X 平台粉丝</div></div>
+    <div class="kpi-item"><div class="kpi-num">23 / 0</div><div class="kpi-label">持仓 / 亏损比</div></div>
+    <div class="kpi-item"><div class="kpi-num">5 市场</div><div class="kpi-label">美·欧·日·台·英</div></div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ================================================================================== -->
+<!-- 第一篇：理念篇 -->
+<!-- ================================================================================== -->
+<div class="part part-1">
+  <div class="part-label">PART 1 · 理念篇</div>
+  <div class="part-title">Chokepoint Theory — 供应链瓶颈理论</div>
+  <div class="part-desc">理解 Serenity 投资体系的底层哲学：从"买什么"到"谁是物理开关"的思维范式转换</div>
+</div>
+
+<!-- 1.1 人物背景 -->
+<div class="sec">
+  <div class="sec-title"><span class="num">1.1</span>人物背景与业绩概览</div>
+
+  <p>Serenity（X 账号 <strong>@aleabitoreddit</strong>）是一位匿名独立研究员兼交易员，自称前 AI 研究科学家、Nature 论文作者、RISC-V 基金会成员。其最初活跃于 Reddit 的 r/wallstreetbets 社区（账号名 <strong>AleaBito</strong>），因发布关于化合物半导体衬底公司 $AXTI 的深度基本面分析报告，该标的随后从 ~$12 涨至 $104+（超 10 倍），被 WSB 版主以"拉高出货"为由永久封禁。此后转战 X 平台并更名为 Serenity，彻底转向 AI 基础设施硬件的供应链逆向工程研究。</p>
+  <p>截至 2026 年 5 月，其 X 平台粉丝超过 <strong>57 万</strong>，订阅数一度超越 Elon Musk 登顶全球第一。其推文影响力巨大——单条推文能让 FTSE 250 成分股两天飙涨近 90%，研究被 <strong>彭博、路透</strong>等主流财经媒体引用。自述 <strong>23 只持仓中 0 只亏损</strong>，覆盖美股、瑞典股、法国股、日股、台股、英股六个市场。</p>
+
+  <table class="tbl">
+    <tr><th style="width:25%">维度</th><th>详情</th></tr>
+    <tr><td>X 账号</td><td>@aleabitoreddit</td></tr>
+    <tr><td>身份</td><td>匿名独立研究员/交易员，自称前AI研究科学家、Nature论文作者、RISC-V基金会成员</td></tr>
+    <tr><td>前身</td><td>Reddit r/wallstreetbets — AleaBito，因$AXTI深度报告被版主封禁</td></tr>
+    <tr><td>两年收益</td><td>22,561.99%（约225倍），2026 YTD +4,502%</td></tr>
+    <tr><td>持仓记录</td><td>自述23只持仓，0只亏损</td></tr>
+    <tr><td>覆盖市场</td><td>美股、瑞典股、法国股、日股、台股、英股</td></tr>
+    <tr><td>研究影响</td><td>被彭博、路透等主流财经媒体引用；推文可引发单日16%-90%波动</td></tr>
+  </table>
+</div>
+
+<!-- 1.2 Chokepoint Theory 核心 -->
+<div class="sec">
+  <div class="sec-title"><span class="num">1.2</span>Chokepoint Theory 核心定义</div>
+
+  <p>Serenity 的整个投资体系建立在<strong>一个核心问题</strong>之上：</p>
+
+  <blockquote class="bq">
+    💡 <strong>"在这个系统里，谁是那个沉默的、不可替代的物理开关？"</strong>
+  </blockquote>
+
+  <p>她将 AI 供应链中那些<strong>物理层面上不可替代、一旦断供会导致整个下游产业瘫痪</strong>的超微型组件或原材料节点，称为 <strong>"卡脖子环节"（Choke Points）</strong>——类比霍尔木兹海峡在全球石油运输中的战略地位。这种思维框架的核心逻辑是：</p>
+
+  <div class="grid3">
+    <div class="card">
+      <h4>🔽 向下穿透</h4>
+      <p>不满足于买"铲子"（AI芯片、光模块），而是继续向下挖掘，寻找<strong>"为卖铲人提供特种钢材"</strong>的上游垄断者。每一层向下，市值缩小一个数量级，但物理不可替代性上升一个量级。</p>
+    </div>
+    <div class="card">
+      <h4>⏱️ 认知差套利</h4>
+      <p><strong>"大部分收益是在官方确认之前赚到的。"</strong>当卖方分析师开始覆盖、媒体开始报道时，价格已经反映了大部分价值。核心收益来源于<strong>认知差和时间差</strong>——在市场还没意识到之前提前布局。</p>
+    </div>
+    <div class="card">
+      <h4>📐 物理约束优先</h4>
+      <p>与技术路线的不确定性不同，<strong>物理约束是确定的</strong>：铜→光转换的带宽墙、热密度极限、材料纯度要求——这些都是物理定律决定的，不可规避。锁定物理瓶颈 = 锁定确定性需求。</p>
+    </div>
+  </div>
+
+  <!-- Chokepoint Theory diagram -->
+  <div class="svg-wrap">
+    <svg width="880" height="380" viewBox="0 0 880 380">
+      <defs>
+        <marker id="a1" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#58a6ff"/></marker>
+        <marker id="a2" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3fb950"/></marker>
+        <linearGradient id="gBox" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1a3a5c"/><stop offset="100%" stop-color="#0f2136"/></linearGradient>
+        <linearGradient id="gGreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0d2d1f"/><stop offset="100%" stop-color="#081a12"/></linearGradient>
+      </defs>
+
+      <!-- Title -->
+      <text x="440" y="26" text-anchor="middle" fill="#e6edf3" font-size="14" font-weight="700">从终端需求向下穿透：每一层都在"找瓶颈"</text>
+
+      <!-- Layer 0: AI Demand -->
+      <rect x="290" y="44" width="300" height="38" rx="6" fill="#1a1a2e" stroke="#8b949e" stroke-width="1"/>
+      <text x="440" y="68" text-anchor="middle" fill="#8b949e" font-size="11">🏢 AI 数据中心 · 超大规模云厂商 · 万亿美元 Capex</text>
+      <line x1="440" y1="82" x2="440" y2="100" stroke="#8b949e" stroke-width="1"/>
+
+      <!-- Layer 1: GPU -->
+      <rect x="290" y="102" width="300" height="38" rx="6" fill="#1a1a2e" stroke="#f85149" stroke-width="1.5"/>
+      <text x="440" y="126" text-anchor="middle" fill="#f85149" font-size="11">⬇ GPU/ASIC 芯片（NVDA/AVGO）← 行业共识止步于此</text>
+      <line x1="440" y1="140" x2="440" y2="158" stroke="#f85149" stroke-width="1"/>
+
+      <!-- Layer 2: Optical -->
+      <rect x="290" y="160" width="300" height="38" rx="6" fill="#1a1a2e" stroke="#d2991d" stroke-width="1.5"/>
+      <text x="440" y="184" text-anchor="middle" fill="#d2991d" font-size="11">⬇ 光模块 / CPO 封装 ← 部分敏锐投资者止步于此</text>
+      <line x1="440" y1="198" x2="440" y2="216" stroke="#d2991d" stroke-width="1"/>
+
+      <!-- Layer 3: Materials (CHOKEPOINT) -->
+      <rect x="220" y="218" width="440" height="56" rx="8" fill="url(#gGreen)" stroke="#3fb950" stroke-width="3"/>
+      <text x="440" y="243" text-anchor="middle" fill="#3fb950" font-size="13" font-weight="700">🎯 物理层卡脖子节点 ← Serenity 主战场</text>
+      <text x="440" y="263" text-anchor="middle" fill="#8b949e" font-size="10">InP衬底 · DFB激光器 · MBE设备 · 6N红磷 · SOI晶圆</text>
+
+      <!-- Branch out to 5 chokepoints -->
+      <line x1="440" y1="274" x2="440" y2="294" stroke="#3fb950" stroke-width="1.5"/>
+      <line x1="100" y1="310" x2="780" y2="310" stroke="#3fb950" stroke-width="1"/>
+      <line x1="100" y1="310" x2="100" y2="294" stroke="#3fb950" stroke-width="1"/>
+      <line x1="270" y1="310" x2="270" y2="294" stroke="#3fb950" stroke-width="1"/>
+      <line x1="440" y1="310" x2="440" y2="294" stroke="#3fb950" stroke-width="1"/>
+      <line x1="610" y1="310" x2="610" y2="294" stroke="#3fb950" stroke-width="1"/>
+      <line x1="780" y1="310" x2="780" y2="294" stroke="#3fb950" stroke-width="1"/>
+
+      <text x="100" y="332" text-anchor="middle" fill="#3fb950" font-size="9" font-weight="600">化合物半导体</text>
+      <text x="100" y="348" text-anchor="middle" fill="#8b949e" font-size="8">InP/GaAs衬底</text>
+      <text x="270" y="332" text-anchor="middle" fill="#3fb950" font-size="9" font-weight="600">光电器件</text>
+      <text x="270" y="348" text-anchor="middle" fill="#8b949e" font-size="8">DFB/EML光源</text>
+      <text x="440" y="332" text-anchor="middle" fill="#3fb950" font-size="9" font-weight="600">制造设备</text>
+      <text x="440" y="348" text-anchor="middle" fill="#8b949e" font-size="8">MBE/MOCVD</text>
+      <text x="610" y="332" text-anchor="middle" fill="#3fb950" font-size="9" font-weight="600">超高纯材料</text>
+      <text x="610" y="348" text-anchor="middle" fill="#8b949e" font-size="8">6N-7N红磷</text>
+      <text x="780" y="332" text-anchor="middle" fill="#3fb950" font-size="9" font-weight="600">基础衬底</text>
+      <text x="780" y="348" text-anchor="middle" fill="#8b949e" font-size="8">SOI晶圆</text>
+
+      <!-- Annotation -->
+      <rect x="32" y="50" width="230" height="36" rx="5" fill="rgba(248,81,73,.08)" stroke="rgba(248,81,73,.2)" stroke-width="1"/>
+      <text x="147" y="73" text-anchor="middle" fill="#f85149" font-size="9">← 市场共识停留层（拥挤交易）</text>
+      <rect x="32" y="225" width="170" height="36" rx="5" fill="rgba(63,185,80,.08)" stroke="rgba(63,185,80,.2)" stroke-width="1"/>
+      <text x="117" y="248" text-anchor="middle" fill="#3fb950" font-size="9">← Serenity 优势层（α来源）</text>
+    </svg>
+  </div>
+</div>
+
+<!-- 1.3 与华尔街的范式对比 -->
+<div class="sec">
+  <div class="sec-title"><span class="num">1.3</span>与华尔街传统方法的范式对比</div>
+
+  <p>Serenity 的研究范式并非对传统分析的"改良"，而是一种<strong>彻底的翻转</strong>——从起点、方向、工具到目标资产，全部不同。理解这种范式差异是理解整个体系的前提。</p>
+
+  <table class="tbl">
+    <tr><th style="width:18%">维度</th><th style="width:41%">🏦 传统华尔街 (Top-Down)</th><th style="width:41%" class="winner">🔬 Serenity (Bottom-Up)</th></tr>
+    <tr><td><strong>分析原点</strong></td><td>NVDA / MSFT / GOOG 等巨头的 Capex 指引</td><td class="winner">H100 / B200 GPU 超算集群的物料清单（BOM）为物理原点</td></tr>
+    <tr><td><strong>推理方向</strong></td><td>自上而下：宏观 → 行业 → 个股</td><td class="winner">自下而上：GPU → 组件 → 子组件 → 原材料 → 元素</td></tr>
+    <tr><td><strong>核心工具</strong></td><td>DCF模型、卖方报告、管理层指引、季度指引</td><td class="winner">供应链BOM树逆向拆解、专利数据库挖掘、招聘信息追踪、AI对抗论证</td></tr>
+    <tr><td><strong>目标资产</strong></td><td>已经被充分定价的大盘龙头股</td><td class="winner">物理层不可替代、市值极小（<$5亿）、机构未覆盖的超微型供应商</td></tr>
+    <tr><td><strong>信息源等级</strong></td><td>卖方报告 > 管理层指引 > 财报</td><td class="winner">一手财报/监管文件 > 专利数据库 > 招聘信息 > AI推演</td></tr>
+    <tr><td><strong>时间框架</strong></td><td>季度维度：指引博弈</td><td class="winner">技术路线图维度：以年为单位，赚"认知前置"的钱</td></tr>
+    <tr><td><strong>α 来源</strong></td><td>对已知信息的更快反应</td><td class="winner">对未知信息的提前发现（在市场"不知道"的时候进场）</td></tr>
+  </table>
+
+  <div class="svg-wrap">
+    <svg width="880" height="300" viewBox="0 0 880 300">
+      <defs>
+        <marker id="aG" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#8b949e"/></marker>
+        <marker id="aGr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3fb950"/></marker>
+      </defs>
+
+      <!-- Traditional column -->
+      <rect x="20" y="20" width="390" height="265" rx="10" fill="#1a1a2e" stroke="#8b949e" stroke-width="1"/>
+      <text x="215" y="48" text-anchor="middle" fill="#8b949e" font-size="13" font-weight="700">🏦 传统华尔街路径</text>
+      <text x="215" y="66" text-anchor="middle" fill="#8b949e" font-size="10">Top-Down · 季度维度</text>
+
+      <rect x="50" y="80" width="330" height="34" rx="5" fill="#1a1a2e" stroke="#30363d"/>
+      <text x="215" y="102" text-anchor="middle" fill="#8b949e" font-size="10">宏观分析师推算 NVDA/MSFT/GOOG Capex 指引</text>
+      <line x1="215" y1="114" x2="215" y2="126" stroke="#8b949e" stroke-width="1" marker-end="url(#aG)"/>
+
+      <rect x="50" y="128" width="330" height="34" rx="5" fill="#1a1a2e" stroke="#30363d"/>
+      <text x="215" y="150" text-anchor="middle" fill="#8b949e" font-size="10">行业分析师建模推算下一季度营收</text>
+      <line x1="215" y1="162" x2="215" y2="174" stroke="#8b949e" stroke-width="1" marker-end="url(#aG)"/>
+
+      <rect x="50" y="176" width="330" height="34" rx="5" fill="#1a1a2e" stroke="#30363d"/>
+      <text x="215" y="198" text-anchor="middle" fill="#8b949e" font-size="10">买方交易已被充分定价的大盘龙头股</text>
+      <line x1="215" y1="210" x2="215" y2="222" stroke="#8b949e" stroke-width="1" marker-end="url(#aG)"/>
+
+      <rect x="50" y="224" width="330" height="40" rx="5" fill="rgba(248,81,73,.06)" stroke="rgba(248,81,73,.15)"/>
+      <text x="215" y="240" text-anchor="middle" fill="#f85149" font-size="10">⚠️ 结果：拥挤交易，α空间被充分压缩</text>
+      <text x="215" y="256" text-anchor="middle" fill="#f85149" font-size="9">所有人的模型输入相同 → 输出高度趋同</text>
+
+      <!-- Serenity column -->
+      <rect x="470" y="20" width="390" height="265" rx="10" fill="#0d1f2d" stroke="#3fb950" stroke-width="1"/>
+      <text x="665" y="48" text-anchor="middle" fill="#3fb950" font-size="13" font-weight="700">🔬 Serenity 路径</text>
+      <text x="665" y="66" text-anchor="middle" fill="#3fb950" font-size="10">Bottom-Up · 技术路线图维度</text>
+
+      <rect x="500" y="80" width="330" height="34" rx="5" fill="#0d2d1f" stroke="#3fb950" stroke-width="1"/>
+      <text x="665" y="102" text-anchor="middle" fill="#e6edf3" font-size="10">以 H100/B200 GPU 超算集群为物理原点</text>
+      <line x1="665" y1="114" x2="665" y2="126" stroke="#3fb950" stroke-width="1" marker-end="url(#aGr)"/>
+
+      <rect x="500" y="128" width="330" height="34" rx="5" fill="#0d2d1f" stroke="#3fb950" stroke-width="1"/>
+      <text x="665" y="150" text-anchor="middle" fill="#e6edf3" font-size="10">逆向拆解 BOM → 逐层向下直到原材料</text>
+      <line x1="665" y1="162" x2="665" y2="174" stroke="#3fb950" stroke-width="1" marker-end="url(#aGr)"/>
+
+      <rect x="500" y="176" width="330" height="34" rx="5" fill="#0d2d1f" stroke="#3fb950" stroke-width="1"/>
+      <text x="665" y="198" text-anchor="middle" fill="#e6edf3" font-size="10">锁定物理层不可替代的超微型供应商</text>
+      <line x1="665" y1="210" x2="665" y2="222" stroke="#3fb950" stroke-width="1" marker-end="url(#aGr)"/>
+
+      <rect x="500" y="224" width="330" height="40" rx="5" fill="rgba(63,185,80,.06)" stroke="rgba(63,185,80,.15)"/>
+      <text x="665" y="240" text-anchor="middle" fill="#3fb950" font-size="10">✅ 结果：认知差 + 信息差 + 市值差 = 超额 α</text>
+      <text x="665" y="256" text-anchor="middle" fill="#3fb950" font-size="9">在市场"不知道"的阶段提前布局</text>
+
+      <!-- Center connector -->
+      <rect x="425" y="135" width="30" height="30" rx="15" fill="rgba(210,153,29,.15)" stroke="#d2991d" stroke-width="1"/>
+      <text x="440" y="155" text-anchor="middle" fill="#d2991d" font-size="14">→</text>
+    </svg>
+  </div>
+</div>
+
+<!-- 1.4 三层思维模型 -->
+<div class="sec">
+  <div class="sec-title"><span class="num">1.4</span>三层思维模型：从"追热点"到"找钢铁"</div>
+
+  <p>普通投资者与 Serenity 之间的核心差距，不在信息量，而在<strong>思维的穿透深度</strong>。以下三层模型揭示了从"共识思维"到"瓶颈思维"的进化路径：</p>
+
+  <div class="layers">
+    <div class="lyr l1">
+      <div class="lv">L1</div>
+      <div>
+        <h4>表层思维 · 追热点</h4>
+        <p>买入 NVDA、AI ETF、追逐科技媒体头条。认为"AI 是未来，所以买 AI 龙头"。<br/>→ <strong>参与者：</strong>大多数散户、被动基金、财经媒体受众。收益来源：市场 β。</p>
+      </div>
+    </div>
+    <div class="lyr l2">
+      <div class="lv">L2</div>
+      <div>
+        <h4>中层思维 · 挖铲子</h4>
+        <p>买入半导体设备（ASML、AMAT）、光模块（Coherent、Lumentum）、先进封装。知道"卖铲子的比挖金子的赚"，但这一层已成为大型对冲基金的主战场。<br/>→ <strong>参与者：</strong>专业投资者、行业ETF、卖方分析师。收益来源：行业 β + 适度 α。</p>
+      </div>
+    </div>
+    <div class="lyr l3">
+      <div class="lv">L3</div>
+      <div>
+        <h4>深层思维 · 找钢铁 ⭐ Serenity 所在层</h4>
+        <p>不再买"铲子"本身，而是买<strong>"铲子的特种钢材"</strong>——MBE 分子束外延设备（Riber）、6N 高纯度红磷（NCI）、SOI 绝缘体上硅衬底（Soitec）。这些组件的共同特征：市值极小（<$5亿）、机构零覆盖、物理层不可替代、认证周期以年计。<br/>→ <strong>参与者：</strong>几乎没有。这就是 α 的来源。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================================== -->
+<!-- 第二篇：投前篇 -->
+<!-- ================================================================================== -->
+<div class="part part-2">
+  <div class="part-label">PART 2 · 投前篇</div>
+  <div class="part-title">研究框架与选股方法</div>
+  <div class="part-desc">从"发现瓶颈"到"确认标的"的完整投前研究工作流——五因子筛选 → 七步流程 → 证据验证 → AI对抗论证</div>
+</div>
+
+<!-- 2.1 五因子瓶颈筛选模型 -->
+<div class="sec">
+  <div class="sec-title"><span class="num">2.1</span>五因子瓶颈筛选模型</div>
+
+  <p>这是 Serenity <strong>初步筛选标的的核心框架</strong>。在开始深度研究之前，先用五个因子快速过滤：一个理想的卡脖子节点必须五因子全部满足。缺任何一个因子，都意味着赔率不够——要么需求不确定，要么供给可绕过，要么市场已经定价。</p>
+
+  <div class="svg-wrap">
+    <svg width="880" height="440" viewBox="0 0 880 440">
+      <defs>
+        <linearGradient id="gCenter" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0d2d1f"/><stop offset="100%" stop-color="#071510"/></linearGradient>
+      </defs>
+
+      <!-- Title -->
+      <text x="440" y="24" text-anchor="middle" fill="#8b949e" font-size="11">五个因子缺一不可——任何因子得零，整个机会即不成立</text>
+
+      <!-- Center hub -->
+      <circle cx="440" cy="220" r="62" fill="url(#gCenter)" stroke="#3fb950" stroke-width="3"/>
+      <text x="440" y="210" text-anchor="middle" fill="#3fb950" font-size="15" font-weight="800">🎯 卡脖子</text>
+      <text x="440" y="232" text-anchor="middle" fill="#3fb950" font-size="11">Chokepoint</text>
+      <text x="440" y="250" text-anchor="middle" fill="#8b949e" font-size="9">五因子交汇</text>
+
+      <!-- F1: TOP — 确定需求 -->
+      <rect x="315" y="54" width="250" height="60" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/>
+      <text x="440" y="78" text-anchor="middle" fill="#58a6ff" font-size="13" font-weight="700">📈 确定需求 · Certain Demand</text>
+      <text x="440" y="98" text-anchor="middle" fill="#8b949e" font-size="10">AI数据中心扩张的物理必然性 / 功耗带宽趋势不可逆</text>
+      <!-- line from rect bottom to circle top -->
+      <line x1="440" y1="114" x2="440" y2="156" stroke="#58a6ff" stroke-width="1.5"/>
+
+      <!-- F2: RIGHT — 受限供给 -->
+      <rect x="596" y="190" width="270" height="60" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/>
+      <text x="731" y="214" text-anchor="middle" fill="#58a6ff" font-size="13" font-weight="700">🔒 受限供给 · Constrained Supply</text>
+      <text x="731" y="234" text-anchor="middle" fill="#8b949e" font-size="10">认证周期长 / 良率壁垒 / 产能高度集中</text>
+      <!-- line from rect left to circle right -->
+      <line x1="596" y1="220" x2="504" y2="220" stroke="#58a6ff" stroke-width="1.5"/>
+
+      <!-- F3: BOTTOM — 低关注度 -->
+      <rect x="315" y="326" width="250" height="60" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/>
+      <text x="440" y="350" text-anchor="middle" fill="#58a6ff" font-size="13" font-weight="700">👁️ 低关注度 · Low Awareness</text>
+      <text x="440" y="370" text-anchor="middle" fill="#8b949e" font-size="10">机构覆盖少 / 散户听不懂 / 媒体未写透</text>
+      <!-- line from rect top to circle bottom -->
+      <line x1="440" y1="326" x2="440" y2="284" stroke="#58a6ff" stroke-width="1.5"/>
+
+      <!-- F4: LEFT — 价值捕获 -->
+      <rect x="14" y="190" width="270" height="60" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/>
+      <text x="149" y="214" text-anchor="middle" fill="#58a6ff" font-size="13" font-weight="700">💰 价值捕获 · Value Capture</text>
+      <text x="149" y="234" text-anchor="middle" fill="#8b949e" font-size="10">有定价权 / 高毛利空间 / 客户锁定效应</text>
+      <!-- line from rect right to circle left -->
+      <line x1="284" y1="220" x2="376" y2="220" stroke="#58a6ff" stroke-width="1.5"/>
+
+      <!-- F5: TOP-RIGHT DIAGONAL — 催化剂 -->
+      <rect x="590" y="80" width="260" height="52" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/>
+      <text x="720" y="102" text-anchor="middle" fill="#58a6ff" font-size="13" font-weight="700">⚡ 催化剂 · Catalyst</text>
+      <text x="720" y="120" text-anchor="middle" fill="#8b949e" font-size="10">财报验证 / CHIPS补贴 / 量产通知 / 指数纳入 / M&A</text>
+      <!-- diagonal line to circle top-right -->
+      <line x1="640" y1="132" x2="496" y2="170" stroke="#58a6ff" stroke-width="1.5"/>
+
+      <!-- Label: All five must converge -->
+      <rect x="280" y="405" width="320" height="26" rx="6" fill="rgba(210,153,29,.08)" stroke="rgba(210,153,29,.2)" stroke-width="1"/>
+      <text x="440" y="423" text-anchor="middle" fill="#d2991d" font-size="11">⚠️ 五因子之间是乘法关系，而非加法</text>
+    </svg>
+  </div>
+
+  <p>五因子的逻辑关系是<strong>乘法的而非加法的</strong>——任何一个因子得分为零，整个机会就不成立。这个模型确保在深度研究之前，先淘汰掉"好故事但不可投资"的标的。</p>
+
+  <div class="grid5">
+    <div class="fc"><div class="fc-num">1</div><div class="fc-icon">📈</div><h4>确定需求</h4><div class="fc-en">Certain Demand</div><p>验证AI扩张是否在物理层面创造了一个<strong>必然的、不断增长的</strong>需求缺口</p></div>
+    <div class="fc"><div class="fc-num">2</div><div class="fc-icon">🔒</div><h4>受限供给</h4><div class="fc-en">Constrained Supply</div><p>确认该节点<strong>无法在短期内</strong>被新进入者替代——认证、良率、产能构成壁垒</p></div>
+    <div class="fc"><div class="fc-num">3</div><div class="fc-icon">👁️</div><h4>低关注度</h4><div class="fc-en">Low Awareness</div><p>机构持股比例低、卖方覆盖为零、财经媒体从未提及——<strong>市场尚未定价</strong></p></div>
+    <div class="fc"><div class="fc-num">4</div><div class="fc-icon">💰</div><h4>价值捕获</h4><div class="fc-en">Value Capture</div><p>该节点企业<strong>有定价权</strong>，能实际从需求膨胀中获取超额利润</p></div>
+    <div class="fc"><div class="fc-num">5</div><div class="fc-icon">⚡</div><h4>催化剂</h4><div class="fc-en">Catalyst</div><p>存在<strong>可验证的近期里程碑</strong>，能在合理时间框架内触发价值重估</p></div>
+  </div>
+</div>
+
+<!-- 2.2 研究七步法（详细） -->
+<div class="sec">
+  <div class="sec-title"><span class="num">2.2</span>研究七步法 · 逐步详解</div>
+
+  <p>五因子模型是<strong>筛子</strong>，七步法是<strong>深度研究的操作手册</strong>。以下对每一步进行完整拆解，包含：核心问题、具体操作、信息来源、输出物、以及与 AI 对抗论证的交互节点。</p>
+
+  <!-- Step 1 -->
+  <div class="step-detail">
+    <div class="sd-num">1</div>
+    <div class="sd-body">
+      <h4>物理约束识别 — 确认瓶颈真实存在</h4>
+      <div class="sd-question">"这个瓶颈是真实的物理约束，还是仅仅当下的工程困难？"</div>
+      <div class="sd-row"><span class="sd-label">核心任务</span><span class="sd-val">区分<strong>物理极限</strong>（不可绕过）与<strong>工程挑战</strong>（可被创新解决）。铜→光的带宽墙、热密度极限、材料纯度壁垒属于前者；3D封装良率、光模块功耗属于后者。</span></div>
+      <div class="sd-row"><span class="sd-label">操作步骤</span><span class="sd-val">① 查阅物理学/材料科学基础文献，确认是否存在量子隧穿、热力学定律等硬约束；② 对比当前工艺节点与理论极限之间的差距；③ 判断该差距是否在可预见的未来内可被工程创新弥合。</span></div>
+      <div class="sd-row"><span class="sd-label">信息来源</span><span class="sd-val">Nature/Science论文、IEEE期刊、ITRS国际半导体技术路线图、器件物理教科书</span></div>
+      <div class="sd-row"><span class="sd-label">输出物</span><span class="sd-val">物理约束确认清单：标注每个瓶颈的物理确定性等级（确定/高度可能/推测）</span></div>
+      <div class="sd-row"><span class="sd-label">AI 节点</span><span class="sd-val">将物理约束论证输入LLM，命令AI寻找可能绕过该约束的替代技术路径</span></div>
+    </div>
+  </div>
+
+  <!-- Step 2 -->
+  <div class="step-detail">
+    <div class="sd-num">2</div>
+    <div class="sd-body">
+      <h4>自下而上画供应链 — 从 GPU 到原材料逐层解构</h4>
+      <div class="sd-question">"从 H100/B200 超算集群出发，每一层向下是什么？直到挖到基础元素为止。"</div>
+      <div class="sd-row"><span class="sd-label">核心任务</span><span class="sd-val">以一颗 GPU 芯片为原点，画出完整的<strong>物料清单（BOM）树</strong>。从芯片→封装基板→光互连模块→化合物半导体→外延片→衬底→高纯原材料→基础元素。</span></div>
+      <div class="sd-row"><span class="sd-label">操作步骤</span><span class="sd-val">① 拆解 GPU 模组的物理结构（散热模组、PCB、硅中介层、光引擎等）；② 对每个子模块重复拆解，直到无法继续；③ 在每个层级标注供应商名称、市场份额、技术壁垒类型。</span></div>
+      <div class="sd-row"><span class="sd-label">信息来源</span><span class="sd-val">iFixit拆解报告、供应商大会PPT、行业技术白皮书（Yole、LightCounting）、供应链数据库</span></div>
+      <div class="sd-row"><span class="sd-label">输出物</span><span class="sd-val">完整BOM树状图（至少3-4层深度），每个节点标注：供应商/市场份额/技术壁垒/年需求量</span></div>
+      <div class="sd-row"><span class="sd-label">AI 节点</span><span class="sd-val">将BOM树输入AI，要求检查是否有遗漏的关键组件或材料</span></div>
+    </div>
+  </div>
+
+  <!-- Step 3 -->
+  <div class="step-detail">
+    <div class="sd-num">3</div>
+    <div class="sd-body">
+      <h4>一手信号追踪 — 三级证据体系验证</h4>
+      <div class="sd-question">"我对这个标的的每一条判断，是基于一手信源，还是二手转述？"</div>
+      <div class="sd-row"><span class="sd-label">核心任务</span><span class="sd-val">对所有关键假设进行<strong>逐条验证</strong>，区分一手信源（公司公告/监管文件）与二手推断（分析师报告/媒体文章），对每条证据标注可信度等级。</span></div>
+      <div class="sd-row"><span class="sd-label">操作步骤</span><span class="sd-val">① 列出关于该标的的所有关键假设（如"该公司是某巨头的唯一供应商"）；② 对每条假设寻找最高等级证据；③ 无法验证的假设明确标注为"待验证"并提高风险权重。</span></div>
+      <div class="sd-row"><span class="sd-label">信息来源</span><span class="sd-val"><strong>L1最高级：</strong>公司公告/年报/季报/10-K/10-Q/专利数据库；<strong>L2中级：</strong>客户网站技术文档/招聘信息/行业会议演讲/供应商名录；<strong>L3参考级：</strong>同业对比/AI推演/学术论文/专家访谈</span></div>
+      <div class="sd-row"><span class="sd-label">输出物</span><span class="sd-val">关键假设验证矩阵：每行一条假设，列标注证据来源、证据等级、验证状态</span></div>
+      <div class="sd-row"><span class="sd-label">AI 节点</span><span class="sd-val">将已验证假设输入AI，要求找出逻辑链条中最薄弱的环节</span></div>
+    </div>
+  </div>
+
+  <!-- Step 4 -->
+  <div class="step-detail">
+    <div class="sd-num">4</div>
+    <div class="sd-body">
+      <h4>估值不对称分析 — 寻找"单点故障"式重估空间</h4>
+      <div class="sd-question">"市场给这家公司的定价，是否完全忽略了它在供应链中的'单点故障'地位？"</div>
+      <div class="sd-row"><span class="sd-label">核心任务</span><span class="sd-val">识别<strong>当前市值</strong>与<strong>瓶颈地位对应的合理市值</strong>之间的巨大不对称。核心公式：如果整个下游产业依赖这个组件 → 一旦被市场认知 → 市值将发生数量级重估。</span></div>
+      <div class="sd-row"><span class="sd-label">操作步骤</span><span class="sd-val">① 分析当前估值水平（P/E、P/S、EV/EBITDA vs 行业均值）；② 估算如果该瓶颈地位被市场认知后的合理估值区间；③ 计算不对称倍数（重估后市值 / 当前市值）；④ 评估机构覆盖数量——覆盖越少，不对称越大。</span></div>
+      <div class="sd-row"><span class="sd-label">信息来源</span><span class="sd-val">Bloomberg/Reuters终端、公司财报、行业可比分析、机构持股数据（13F）</span></div>
+      <div class="sd-row"><span class="sd-label">输出物</span><span class="sd-val">估值不对称报告：当前市值 vs 合理市值区间，不对称倍数，机构覆盖数量</span></div>
+      <div class="sd-row"><span class="sd-label">AI 节点</span><span class="sd-val">将估值假设输入AI，要求以最保守的假设重新估算，检查是否仍有安全边际</span></div>
+    </div>
+  </div>
+
+  <!-- Step 5 -->
+  <div class="step-detail">
+    <div class="sd-num">5</div>
+    <div class="sd-body">
+      <h4>持股结构分析 — 识别"抢跑窗口"</h4>
+      <div class="sd-question">"在这个标的上，我和机构投资者谁先知道？我有多大的时间窗口？"</div>
+      <div class="sd-row"><span class="sd-label">核心任务</span><span class="sd-val">分析当前持股结构：机构持股比例、内部人持股、公众流通量。理想的标的应具备<strong>低机构化率 + 低分析师覆盖 + 合理的公众流通量</strong>。</span></div>
+      <div class="sd-row"><span class="sd-label">操作步骤</span><span class="sd-val">① 查询13F文件获取机构持股比例和变动趋势；② 查询卖方覆盖报告数量和评级分布；③ 查询内部人持股比例和近期交易；④ 评估日均交易量和买卖价差。</span></div>
+      <div class="sd-row"><span class="sd-label">信息来源</span><span class="sd-val">SEC EDGAR 13F文件、Bloomberg机构持股数据、公司Proxy Statement、证券交易所交易数据</span></div>
+      <div class="sd-row"><span class="sd-label">输出物</span><span class="sd-val">持股结构图：机构/内部人/公众持股比例，覆盖分析师数量，日均流动性</span></div>
+      <div class="sd-row"><span class="sd-label">AI 节点</span><span class="sd-val">将持股结构输入AI，分析是否有已知的知名投资者先行布局</span></div>
+    </div>
+  </div>
+
+  <!-- Step 6 -->
+  <div class="step-detail">
+    <div class="sd-num">6</div>
+    <div class="sd-body">
+      <h4>催化与时间表 — 设定可验证里程碑</h4>
+      <div class="sd-question">"什么事件、在什么时间、以什么形式，会向市场证明这个瓶颈的价值？"</div>
+      <div class="sd-row"><span class="sd-label">核心任务</span><span class="sd-val">为每个标的设定<strong>具体、可验证的催化剂事件和时间表</strong>。与华尔街以"目标价"为导向不同，Serenity以"里程碑验证"为导向——每达成一个里程碑，市场认知就上一级台阶。</span></div>
+      <div class="sd-row"><span class="sd-label">操作步骤</span><span class="sd-val">① 列出未来12-24个月所有可能触发价值重估的事件；② 为每个事件标注预期时间窗口和影响等级；③ 区分"大概率事件"和"尾部事件"；④ 构建里程碑时间线。</span></div>
+      <div class="sd-row"><span class="sd-label">信息来源</span><span class="sd-val">公司财报日期、行业展会日历、CHIPS Act等政策落地时间表、客户产品路线图</span></div>
+      <div class="sd-row"><span class="sd-label">输出物</span><span class="sd-val">催化剂时间线：标注每个里程碑的时间窗口、验证方式、预期影响等级</span></div>
+      <div class="sd-row"><span class="sd-label">AI 节点</span><span class="sd-val">将催化剂列表输入AI，要求评估每个催化剂的实际发生概率</span></div>
+    </div>
+  </div>
+
+  <!-- Step 7 -->
+  <div class="step-detail">
+    <div class="sd-num">7</div>
+    <div class="sd-body">
+      <h4>重叠与风险分层 — 完整的负面风险矩阵</h4>
+      <div class="sd-question">"如果我的所有假设都错了，最可能的错因是什么？损失有多大？"</div>
+      <div class="sd-row"><span class="sd-label">核心任务</span><span class="sd-val">构建<strong>多维风险矩阵</strong>，覆盖技术替代、竞争格局、财务结构、市场流动性、地缘政治五个维度。不是"可能有风险"——而是明确列出每种风险的具体机制、概率和影响程度。</span></div>
+      <div class="sd-row"><span class="sd-label">操作步骤</span><span class="sd-val">① 技术风险：列出所有已知的替代技术路径及其成熟度；② 竞争风险：分析潜在进入者和扩产计划；③ 财务风险：分析资产负债表和现金流可持续性；④ 流动性风险：评估退出通道；⑤ 尾部风险：列出黑天鹅场景。</span></div>
+      <div class="sd-row"><span class="sd-label">信息来源</span><span class="sd-val">学术技术对比论文、竞争对手财报和扩产公告、公司资产负债表、地缘政治分析报告</span></div>
+      <div class="sd-row"><span class="sd-label">输出物</span><span class="sd-val">五维风险矩阵：每维度列出Top 3风险，标注概率（低/中/高）和影响程度（低/中/高）</span></div>
+      <div class="sd-row"><span class="sd-label">AI 节点</span><span class="sd-val">将完整风险矩阵输入AI，以"魔鬼代言人"模式要求AI找出被遗漏的致命风险</span></div>
+    </div>
+  </div>
+
+  <!-- 7-step overview diagram -->
+  <div class="svg-wrap">
+    <svg width="1000" height="200" viewBox="0 0 1000 200">
+      <defs>
+        <marker id="aFlow" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto"><polygon points="0 0, 7 2.5, 0 5" fill="#58a6ff"/></marker>
+      </defs>
+
+      <!-- Step boxes -->
+      <rect x="5" y="65" width="120" height="64" rx="8" fill="#1a3a5c" stroke="#58a6ff" stroke-width="1"/>
+      <text x="65" y="88" text-anchor="middle" fill="#58a6ff" font-size="10" font-weight="700">🔍 1.物理约束</text>
+      <text x="65" y="104" text-anchor="middle" fill="#8b949e" font-size="8">确认瓶颈真实性</text>
+      <text x="65" y="118" text-anchor="middle" fill="#8b949e" font-size="8">区分物理/工程</text>
+
+      <line x1="125" y1="97" x2="140" y2="97" stroke="#58a6ff" stroke-width="1.2" marker-end="url(#aFlow)"/>
+
+      <rect x="145" y="65" width="120" height="64" rx="8" fill="#1a3a5c" stroke="#58a6ff" stroke-width="1"/>
+      <text x="205" y="88" text-anchor="middle" fill="#58a6ff" font-size="10" font-weight="700">🗺️ 2.画供应链</text>
+      <text x="205" y="104" text-anchor="middle" fill="#8b949e" font-size="8">GPU→组件→材料</text>
+      <text x="205" y="118" text-anchor="middle" fill="#8b949e" font-size="8">完整BOM树</text>
+
+      <line x1="265" y1="97" x2="280" y2="97" stroke="#58a6ff" stroke-width="1.2" marker-end="url(#aFlow)"/>
+
+      <rect x="285" y="65" width="120" height="64" rx="8" fill="#1a3a5c" stroke="#58a6ff" stroke-width="1"/>
+      <text x="345" y="88" text-anchor="middle" fill="#58a6ff" font-size="10" font-weight="700">📡 3.信号追踪</text>
+      <text x="345" y="104" text-anchor="middle" fill="#8b949e" font-size="8">三级证据验证</text>
+      <text x="345" y="118" text-anchor="middle" fill="#8b949e" font-size="8">财报>专利>AI</text>
+
+      <line x1="405" y1="97" x2="420" y2="97" stroke="#58a6ff" stroke-width="1.2" marker-end="url(#aFlow)"/>
+
+      <rect x="425" y="65" width="120" height="64" rx="8" fill="#1a3a5c" stroke="#58a6ff" stroke-width="1"/>
+      <text x="485" y="88" text-anchor="middle" fill="#58a6ff" font-size="10" font-weight="700">⚖️ 4.不对称分析</text>
+      <text x="485" y="104" text-anchor="middle" fill="#8b949e" font-size="8">市值vs瓶颈地位</text>
+      <text x="485" y="118" text-anchor="middle" fill="#8b949e" font-size="8">寻找重估空间</text>
+
+      <line x1="545" y1="97" x2="560" y2="97" stroke="#58a6ff" stroke-width="1.2" marker-end="url(#aFlow)"/>
+
+      <rect x="565" y="65" width="120" height="64" rx="8" fill="#1a3a5c" stroke="#58a6ff" stroke-width="1"/>
+      <text x="625" y="88" text-anchor="middle" fill="#58a6ff" font-size="10" font-weight="700">🏛️ 5.持股结构</text>
+      <text x="625" y="104" text-anchor="middle" fill="#8b949e" font-size="8">机构覆盖分析</text>
+      <text x="625" y="118" text-anchor="middle" fill="#8b949e" font-size="8">抢跑窗口评估</text>
+
+      <line x1="685" y1="97" x2="700" y2="97" stroke="#58a6ff" stroke-width="1.2" marker-end="url(#aFlow)"/>
+
+      <rect x="705" y="65" width="120" height="64" rx="8" fill="#1a3a5c" stroke="#58a6ff" stroke-width="1"/>
+      <text x="765" y="88" text-anchor="middle" fill="#58a6ff" font-size="10" font-weight="700">⏰ 6.催化时间表</text>
+      <text x="765" y="104" text-anchor="middle" fill="#8b949e" font-size="8">可验证里程碑</text>
+      <text x="765" y="118" text-anchor="middle" fill="#8b949e" font-size="8">非美元目标价</text>
+
+      <line x1="825" y1="97" x2="840" y2="97" stroke="#58a6ff" stroke-width="1.2" marker-end="url(#aFlow)"/>
+
+      <rect x="845" y="65" width="120" height="64" rx="8" fill="#1a3a5c" stroke="#58a6ff" stroke-width="1"/>
+      <text x="905" y="88" text-anchor="middle" fill="#58a6ff" font-size="10" font-weight="700">🛡️ 7.风险分层</text>
+      <text x="905" y="104" text-anchor="middle" fill="#8b949e" font-size="8">五维风险矩阵</text>
+      <text x="905" y="118" text-anchor="middle" fill="#8b949e" font-size="8">全负面场景覆盖</text>
+
+      <!-- AI bar below -->
+      <rect x="100" y="150" width="800" height="36" rx="8" fill="#2d1a4e" stroke="#a371f7" stroke-width="2" stroke-dasharray="6,3"/>
+      <text x="500" y="173" text-anchor="middle" fill="#c9a8f5" font-size="11" font-weight="600">🤖 对抗性 AI 论证全流程贯穿：每一步的输出都是 AI"魔鬼代言人"的输入——找出漏洞 → 修正 → 再验证</text>
+    </svg>
+  </div>
+</div>
+
+<!-- 2.3 三级证据体系 -->
+<div class="sec">
+  <div class="sec-title"><span class="num">2.3</span>三级证据体系</div>
+
+  <p>Serenity 框架中最具有操作性的方法论之一：对研究过程中的所有信息源进行<strong>严格的等级划分</strong>，避免"用二手信息做一手判断"的常见错误。</p>
+
+  <div class="evidence-pyramid">
+    <div class="ev-l1">
+      <h4>⭐⭐⭐ Level 1 — 公司一手信源（最高可信度）</h4>
+      <p style="color:var(--muted);font-size:.9em">公司公告 · 年报/季报 · 10-K/10-Q监管文件 · 专利数据库原始专利文本 · 证券交易所官方公告 · 招股说明书</p>
+      <p style="color:var(--green);font-size:.85em;margin-top:4px"><strong>使用原则：</strong>所有关键假设必须至少有一个L1来源支撑。L1无法覆盖的假设，必须标注为"间接推断"并提升风险权重。</p>
+    </div>
+    <div class="ev-l2">
+      <h4>⭐⭐ Level 2 — 间接验证（中等可信度）</h4>
+      <p style="color:var(--muted);font-size:.9em">客户官方网站技术文档 · 招聘信息（JD中透露的技术方向） · 行业会议演讲 · 供应商名录 · 设备采购清单</p>
+      <p style="color:var(--yellow);font-size:.85em;margin-top:4px"><strong>使用原则：</strong>L2来源用于<strong>交叉验证</strong>L1信息，或填补L1无法覆盖的推断空白。单一L2来源不足以作为投资决策依据。</p>
+    </div>
+    <div class="ev-l3">
+      <h4>⭐ Level 3 — 推断参考（参考级可信度）</h4>
+      <p style="color:var(--muted);font-size:.9em">同业对比映射 · AI/LLM辅助推演 · 学术论文 · 行业专家访谈 · 媒体深度报道 · 卖方研究报告</p>
+      <p style="color:var(--muted);font-size:.85em;margin-top:4px"><strong>使用原则：</strong>L3来源仅用于<strong>生成假设和发现方向</strong>，不能作为核心投资逻辑的支撑。尤其警惕"AI给出的听起来很合理的推断"。</p>
+    </div>
+  </div>
+</div>
+
+<!-- 2.4 对抗性AI论证 -->
+<div class="sec">
+  <div class="sec-title"><span class="num">2.4</span>对抗性 AI 论证 — 红蓝对抗方法论</div>
+
+  <p>这是 Serenity 区别于所有传统分析师的<strong>最独特实践</strong>。她不是用 AI 来"帮自己找支持论据"（那只会强化确认偏误），而是<strong>系统性利用 AI 攻击自己的逻辑</strong>。</p>
+
+  <div class="svg-wrap">
+    <svg width="960" height="310" viewBox="0 0 960 310">
+      <!-- Left: Draft -->
+      <rect x="10" y="115" width="125" height="70" rx="8" fill="#1a3a5c" stroke="#58a6ff" stroke-width="1.5"/>
+      <text x="72" y="142" text-anchor="middle" fill="#e6edf3" font-size="12" font-weight="600">📝 研究草稿</text>
+      <text x="72" y="160" text-anchor="middle" fill="#8b949e" font-size="9">完整投资假设</text>
+      <text x="72" y="175" text-anchor="middle" fill="#8b949e" font-size="9">+ 全部支持证据</text>
+
+      <line x1="135" y1="150" x2="165" y2="150" stroke="#58a6ff" stroke-width="1.5"/>
+
+      <!-- Multi-LLM -->
+      <rect x="170" y="115" width="125" height="70" rx="8" fill="#2d1a4e" stroke="#a371f7" stroke-width="1.5"/>
+      <text x="232" y="142" text-anchor="middle" fill="#e6edf3" font-size="12" font-weight="600">🤖 多LLM投喂</text>
+      <text x="232" y="160" text-anchor="middle" fill="#8b949e" font-size="9">Claude / GPT</text>
+      <text x="232" y="175" text-anchor="middle" fill="#8b949e" font-size="9">各自独立运行</text>
+
+      <line x1="295" y1="150" x2="330" y2="150" stroke="#a371f7" stroke-width="1.5"/>
+
+      <!-- Red team box (center) -->
+      <rect x="335" y="28" width="320" height="250" rx="10" fill="#2d1010" stroke="#f85149" stroke-width="2"/>
+      <text x="495" y="56" text-anchor="middle" fill="#f85149" font-size="13" font-weight="700">🔴 魔鬼代言人 · 多轮逻辑拷问</text>
+
+      <rect x="350" y="72" width="290" height="32" rx="5" fill="#1a1018" stroke="#5a2020"/>
+      <text x="495" y="93" text-anchor="middle" fill="#e6edf3" font-size="10">⚡ 技术：物理极限在哪？有量子隧穿壁垒吗？</text>
+      <rect x="350" y="110" width="290" height="32" rx="5" fill="#1a1018" stroke="#5a2020"/>
+      <text x="495" y="131" text-anchor="middle" fill="#e6edf3" font-size="10">🔄 替代：已知替代方案？薄膜铌酸锂能绕过吗？</text>
+      <rect x="350" y="148" width="290" height="32" rx="5" fill="#1a1018" stroke="#5a2020"/>
+      <text x="495" y="169" text-anchor="middle" fill="#e6edf3" font-size="10">🔓 竞争：如果你是竞争对手，如何绕过这个瓶颈？</text>
+      <rect x="350" y="186" width="290" height="32" rx="5" fill="#1a1018" stroke="#5a2020"/>
+      <text x="495" y="207" text-anchor="middle" fill="#e6edf3" font-size="10">💥 崩溃：这个假设在什么条件下会完全崩溃？</text>
+      <rect x="350" y="224" width="290" height="32" rx="5" fill="#1a1018" stroke="#5a2020"/>
+      <text x="495" y="245" text-anchor="middle" fill="#e6edf3" font-size="10">📉 市场：市场为什么现在还"不知道"？</text>
+
+      <!-- Top annotation in red box -->
+      <rect x="380" y="2" width="230" height="20" rx="5" fill="rgba(248,81,73,.12)"/>
+      <text x="495" y="16" text-anchor="middle" fill="#f85149" font-size="9">⚠️ AI 只能质疑，不允许正面确认</text>
+
+      <!-- Line from red box to decision diamond -->
+      <line x1="655" y1="153" x2="695" y2="153" stroke="#f85149" stroke-width="1.5"/>
+
+      <!-- Diamond (proper 4-point polygon) -->
+      <!-- center at (735,153); left=(700,153), right=(770,153), top=(735,118), bottom=(735,188) -->
+      <polygon points="700,153 735,118 770,153 735,188" fill="#1a2332" stroke="#d2991d" stroke-width="2"/>
+      <text x="735" y="149" text-anchor="middle" fill="#d2991d" font-size="13" font-weight="800">通过?</text>
+      <text x="735" y="166" text-anchor="middle" fill="#8b949e" font-size="8">全部拷问</text>
+
+      <!-- YES branch: right tip (770,153) → split up to rect at (795,100) -->
+      <line x1="770" y1="153" x2="790" y2="153" stroke="#3fb950" stroke-width="1.5"/>
+      <line x1="790" y1="153" x2="790" y2="130" stroke="#3fb950" stroke-width="1.5"/>
+      <line x1="790" y1="130" x2="800" y2="130" stroke="#3fb950" stroke-width="1.5"/>
+      <text x="777" y="146" fill="#3fb950" font-size="9">✅</text>
+      <rect x="805" y="100" width="140" height="60" rx="8" fill="#0d2d1f" stroke="#3fb950" stroke-width="1.5"/>
+      <text x="875" y="124" text-anchor="middle" fill="#3fb950" font-size="13" font-weight="700">📢 公开发布</text>
+      <text x="875" y="144" text-anchor="middle" fill="#8b949e" font-size="10">分享研究至X平台</text>
+
+      <!-- NO branch: bottom tip (735,188) → down to rect at (805,200) -->
+      <line x1="735" y1="188" x2="735" y2="220" stroke="#f85149" stroke-width="1.5"/>
+      <line x1="735" y1="220" x2="800" y2="220" stroke="#f85149" stroke-width="1.5"/>
+      <text x="745" y="210" fill="#f85149" font-size="9">❌</text>
+      <rect x="805" y="200" width="140" height="60" rx="8" fill="#3d1a1a" stroke="#f85149" stroke-width="1.5"/>
+      <text x="875" y="224" text-anchor="middle" fill="#f85149" font-size="13" font-weight="700">🔧 回炉修正</text>
+      <text x="875" y="244" text-anchor="middle" fill="#8b949e" font-size="10">或彻底放弃该假设</text>
+
+      <!-- Feedback loop annotation (dashed) -->
+      <path d="M 855 260 L 855 285 L 232 285 L 232 185" fill="none" stroke="#a371f7" stroke-width="1" stroke-dasharray="5,4"/>
+      <text x="540" y="296" text-anchor="middle" fill="#a371f7" font-size="9">🔄 修正后重新输入 LLM 攻击（最多三轮，仍不通过则放弃）</text>
+    </svg>
+  </div>
+
+  <blockquote class="bq bq-purple">
+    🤖 <strong>核心哲学：</strong>"在市场发现你的逻辑漏洞之前，让 AI 先帮你找出所有漏洞。如果你的投资逻辑连 AI 的拷问都通不过，那它就不值得用真金白银去验证。"
+  </blockquote>
+
+  <div class="grid3">
+    <div class="card">
+      <h4>🔄 为什么用多个 LLM？</h4>
+      <p>不同模型有不同的知识盲区和推理偏好。如果一个假设能同时通过 Claude、GPT、Gemini 的独立拷问，其稳健性远高于只通过单一模型的检验。</p>
+    </div>
+    <div class="card">
+      <h4>🎯 AI 的角色设定</h4>
+      <p>AI 被明确要求扮演<strong>"极端质疑者"</strong>——不允许给出正面确认，只能寻找逻辑漏洞、物理极限、替代威胁。这避免了 AI 的"讨好型回答"倾向。</p>
+    </div>
+    <div class="card">
+      <h4>🔄 迭代循环</h4>
+      <p>通过 → 发布。未通过 → 回炉修正 → 再次输入 AI 攻击 → 通过后发布。如果连续三轮修正仍无法通过，<strong>放弃该投资假设</strong>。这是"逆向幸存者偏差"过滤器。</p>
+    </div>
+  </div>
+</div>
+
+<!-- 2.5 跨市场扫描 -->
+<div class="sec">
+  <div class="sec-title"><span class="num">2.5</span>全球跨市场扫描方法</div>
+  <p>Serenity 的一个关键差异化优势在于<strong>不受地域和市值门槛的限制</strong>。传统华尔街分析师通常只覆盖美股、市值 $5B 以上的标的。Serenity 的扫描范围包括：</p>
+  <div class="grid3">
+    <div class="card"><h4>🇺🇸 美股</h4><p>NASDAQ/NYSE，侧重微型股（$AXTI、$VLN、$NBIS）</p></div>
+    <div class="card"><h4>🇪🇺 欧股</h4><p>瑞典（$SIVE）、法国（Soitec、$ALRIB）、英国（$RPI）</p></div>
+    <div class="card"><h4>🇯🇵🇹🇼 亚太</h4><p>日本（NCI日本化学工业）、台湾（波若威FOCI）——需要多语言能力</p></div>
+  </div>
+</div>
+
+<!-- ================================================================================== -->
+<!-- 第三篇：投后篇 -->
+<!-- ================================================================================== -->
+<div class="part part-3">
+  <div class="part-label">PART 3 · 投后篇</div>
+  <div class="part-title">持仓管理与风险控制</div>
+  <div class="part-desc">投资不只是"买什么"，更是"买了之后怎么办"——仓位匹配、催化跟踪、风险监控、退出纪律</div>
+</div>
+
+<!-- 3.1 仓位匹配 -->
+<div class="sec">
+  <div class="sec-title"><span class="num">3.1</span>仓位匹配原则：研究深度决定仓位大小</div>
+  <p>Serenity 的仓位管理遵循一个核心原则：<strong>仓位大小与其研究深度成正比，而非与预期收益成正比。</strong>对任何一个标的，如果你不能写出完整的七步分析报告，就不能给它分配有意义的仓位。这一原则的实战含义：</p>
+  <div class="grid3">
+    <div class="card"><h4>🔬 核心仓位（>5%）</h4><p>完成全部七步流程 + 通过AI红蓝对抗 + 有L1证据支撑所有关键假设。通常只有3-5个标的。</p></div>
+    <div class="card"><h4>📊 卫星仓位（1-5%）</h4><p>完成前五步流程 + 部分L1证据。有较好的不对称性但存在未完全解决的逻辑漏洞。</p></div>
+    <div class="card"><h4>👀 观察仓位（<1%）</h4><p>初步筛选通过但研究未完成。小仓位持有以保持关注和跟踪动力。</p></div>
+  </div>
+</div>
+
+<!-- 3.2 催化跟踪 -->
+<div class="sec">
+  <div class="sec-title"><span class="num">3.2</span>催化事件跟踪系统</div>
+  <p>与华尔街"设目标价然后等待"不同，Serenity 的方法是<strong>"设里程碑然后验证"</strong>。每达成一个里程碑，不仅验证研究逻辑，也为加仓或减仓提供决策依据。</p>
+  <table class="tbl">
+    <tr><th>里程碑类型</th><th>验证方式</th><th>通过后动作</th><th>未通过后动作</th></tr>
+    <tr><td>财报验证</td><td>营收/毛利/指引是否与研究假设一致</td><td>确认逻辑→可加仓</td><td>审视假设→减仓或出清</td></tr>
+    <tr><td>客户量产</td><td>下游客户是否如期量产使用该组件</td><td>强确认→核心仓位</td><td>延迟≠证伪→继续观察</td></tr>
+    <tr><td>政策落地</td><td>CHIPS Act/出口管制等政策是否按预期推进</td><td>政策催化剂兑现→评估</td><td>政策转向→重新评估</td></tr>
+    <tr><td>指数纳入</td><td>是否被纳入相关行业指数</td><td>流动性改善→提升仓位上限</td><td>继续等待→不改变逻辑</td></tr>
+    <tr><td>M&A</td><td>是否成为收购目标</td><td>评估收购溢价→决策</td><td>N/A</td></tr>
+  </table>
+</div>
+
+<!-- 3.3 风险全景 -->
+<div class="sec">
+  <div class="sec-title"><span class="num">3.3</span>结构化风险全景图</div>
+  <p>将风险从"模糊的担忧"转化为<strong>具体、可评估、可监控的结构化矩阵</strong>。以下按严重程度和可控性两个维度组织：</p>
+
+  <h4 style="color:var(--red);margin:16px 0 10px">🔴 高风险（结构性/不可控）</h4>
+  <div class="rgrid">
+    <div class="rh">
+      <h4>流动性陷阱</h4>
+      <p>微型股日均交易量极低（部分<$100K/日）。大规模持仓退出时通道狭窄，滑点可能吞噬大部分账面收益。<strong>这是小盘深度研究策略的结构性代价，无法通过研究能力规避。</strong></p>
+    </div>
+    <div class="rh">
+      <h4>单一路径依赖</h4>
+      <p>所有核心仓位建立在"CPO是AI光互连唯一演进路线"的假设之上。若薄膜铌酸锂（TFLN）、3D铜互连、或尚未出现的新技术成为替代方案，多仓位将<strong>同时</strong>面临design-out风险——分散化在技术颠覆面前无效。</p>
+    </div>
+  </div>
+
+  <h4 style="color:var(--yellow);margin:16px 0 10px">🟡 中风险（可部分管理）</h4>
+  <div class="rgrid">
+    <div class="rm">
+      <h4>反身性风险</h4>
+      <p>Serenity 自身已成为市场关键变量——推文发布即改变赔率。当影响力本身驱动价格时，"基本面研究"的收益纯度被稀释，越来越难以区分"研究正确"和"影响力正确"。</p>
+    </div>
+    <div class="rm">
+      <h4>Pump & Dump 合规阴影</h4>
+      <p>利用巨大舆论声量推动微型股价格，长期暴露在监管质疑下。即使框架和方法论完全正确，行为本身可能在法律灰色地带。</p>
+    </div>
+    <div class="rm">
+      <h4>幸存者偏差</h4>
+      <p>225倍收益部分受益于2023-2026年AI单边超级牛市。在系统性熊市中（如2008或2022级别），微型股的下跌弹性远超上涨弹性，且流动性在危机中率先枯竭。</p>
+    </div>
+    <div class="rm">
+      <h4>信息不对称壁垒</h4>
+      <p>散户复制框架但缺乏同等深度的：Nature级科研训练、多语言财报阅读能力（日语/法语/瑞典语）、全球地缘政策研判能力。认知差随时间收窄。</p>
+    </div>
+  </div>
+
+  <h4 style="color:var(--green);margin:16px 0 10px">🟢 风险缓解措施（Serenity 实践中采用）</h4>
+  <div class="rgrid">
+    <div class="rg"><h4>跨技术路线风险对冲</h4><p>虽然CPO是核心仓位，但同时也布局了多个互不依赖的技术路径节点，避免单一技术赌注。</p></div>
+    <div class="rg"><h4>分批建仓与退出</h4><p>不在单一价格点建仓，不在流动性紧张时退出。利用催化剂事件作为流动性窗口。</p></div>
+    <div class="rg"><h4>AI持续监控</h4><p>定期将持仓逻辑重新输入AI，检查是否有新的替代技术或竞争动态出现。</p></div>
+  </div>
+</div>
+
+<!-- 3.4 退出策略 -->
+<div class="sec">
+  <div class="sec-title"><span class="num">3.4</span>退出策略与纪律</div>
+  <div class="grid2">
+    <div class="card">
+      <h4>✅ 逻辑验证 → 继续持有或加仓</h4>
+      <p>催化剂事件发生且结果符合研究假设。这是逻辑被市场逐步认知的过程，应继续持有让利润奔跑。</p>
+    </div>
+    <div class="card">
+      <h4>❌ 逻辑证伪 → 立即退出</h4>
+      <p>原始投资逻辑中的关键假设被明确证伪（如：大客户选择了替代技术路线）。无论盈亏，必须立即退出。<strong>没有"再看看"的选项。</strong></p>
+    </div>
+    <div class="card">
+      <h4>⏰ 催化剂过期未兑现 → 减仓</h4>
+      <p>设定的时间窗口已过但催化剂未发生。不一定是逻辑错误，但时间成本上升，应降低仓位等待。</p>
+    </div>
+    <div class="card">
+      <h4>📈 估值达到合理区间 → 分批退出</h4>
+      <p>市值已进入当初评估的"合理估值区间"。不追求卖在最高点，而是分批获利了结。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================================== -->
+<!-- 第四篇：实战篇 -->
+<!-- ================================================================================== -->
+<div class="part part-4">
+  <div class="part-label">PART 4 · 实战篇</div>
+  <div class="part-title">案例复盘与可复用方法</div>
+  <div class="part-desc">从理论到实践——CPO五大物理壁垒的详细拆解、代表性交易的完整复盘、以及普通投资者可操作的简化框架</div>
+</div>
+
+<!-- 4.1 CPO五大物理壁垒 -->
+<div class="sec">
+  <div class="sec-title"><span class="num">4.1</span>CPO 硅光子五大物理壁垒 · 深度拆解</div>
+  <p>这是 Serenity 最完整、最系统的研究案例。从 H100/B200 GPU 的光互连需求出发，逐层向下解构，最终识别出<strong>五个物理不可替代的卡脖子节点</strong>。以下逐一详细拆解每个节点的技术逻辑、市场格局和投资映射。</p>
+
+  <div style="margin-bottom:6px;padding:10px 16px;background:var(--card);border-radius:8px;border:1px solid var(--border);color:var(--muted);font-size:.88em">
+    <strong style="color:var(--text)">技术背景：</strong>CPO（Co-Packaged Optics，共封装光学）将光引擎直接封装在ASIC/GPU基板旁，消除铜互连的带宽-功耗瓶颈。这被认为是AI超算从"铜时代"进入"光时代"的必然路径。但CPO的制造涉及多个<strong>物理极限级</strong>的工艺挑战——每一个挑战背后，都站着一家几乎不可替代的供应商。
+  </div>
+
+  <div class="grid2">
+    <div class="bn">
+      <div class="bn-num">01</div>
+      <div>
+        <h4>高精度物理对准（Fiber Array Alignment）</h4>
+        <div class="bn-co">波若威 (FOCI) — 台湾 · 光电元件</div>
+        <div class="bn-det">
+          <p>CPO 需要将光纤阵列与硅光芯片的波导进行亚微米级（&lt;1μm）精确对准。这不是"精度高不高"的问题，而是<strong>物理上做不做得到</strong>的问题——任何微小的热膨胀系数不匹配都会导致光路失准。FOCI 是全球极少数掌握该无源对准技术的企业之一，其竞争优势来自十年以上的工艺积累，而非专利保护（意味着更难被绕开）。</p>
+          <p style="margin-top:6px"><strong>瓶颈特征：</strong>工艺壁垒型（know-how）| 替代威胁：低 | 认证周期：2-3年</p>
+        </div>
+      </div>
+    </div>
+    <div class="bn">
+      <div class="bn-num">02</div>
+      <div>
+        <h4>外部高功率 DFB 激光器光源</h4>
+        <div class="bn-co">Sivers Semiconductors ($SIVE) — 瑞典 · 半导体</div>
+        <div class="bn-det">
+          <p>CPO 架构中的光引擎需要<strong>外部连续波（CW）高功率激光源</strong>而非传统的片上光源——因为片上光源在高功率下的热稳定性无法满足AI数据中心的要求。Sivers 的 DFB（分布式反馈）激光器在功率密度和波长稳定性方面具有独特优势。Serenity 推荐时市值仅 1.3 亿美元，一年内市值突破 23 亿美元（约 19 倍），是其框架最大代表作。</p>
+          <p style="margin-top:6px"><strong>瓶颈特征：</strong>技术壁垒型（know-how + 专利）| 替代威胁：低 | 认证周期：3+年</p>
+        </div>
+      </div>
+    </div>
+    <div class="bn">
+      <div class="bn-num">03</div>
+      <div>
+        <h4>MBE 分子束外延设备</h4>
+        <div class="bn-co">Riber ($ALRIB) — 法国 · 半导体设备</div>
+        <div class="bn-det">
+          <p>三五族半导体（InP、GaAs）外延层的生长是制造 DFB 激光器、光电探测器等 CPO 核心光电器件的基础工序。<strong>分子束外延（MBE）</strong>是实现最高纯度外延层的关键技术路径——它能以原子层精度逐层"堆砌"晶体结构。Riber 是全球 MBE 设备领域的核心供应商，每台设备售价数百万欧元，客户锁定效应极强（一旦产线建立，更换设备供应商的成本和认证周期极高）。</p>
+          <p style="margin-top:6px"><strong>瓶颈特征：</strong>资本壁垒型（高单价 + 客户锁定）| 替代威胁：极低 | 认证周期：5+年</p>
+        </div>
+      </div>
+    </div>
+    <div class="bn">
+      <div class="bn-num">04</div>
+      <div>
+        <h4>高纯度红磷（6N-7N级）</h4>
+        <div class="bn-co">日本化学工业 (NCI) — 日本 · 特种化工</div>
+        <div class="bn-det">
+          <p>InP（磷化铟）衬底是 CPO 光电器件最核心的基底材料。而制造 InP 需要<strong>纯度高达 99.9999%（6N）至 99.99999%（7N）的红磷</strong>——任何微量杂质都会导致外延层缺陷，使光电器件失效。全球仅有极少数化工厂具备这种提纯能力。日本化学工业（NCI）是其中的关键供应商，其提纯技术积累超过半个世纪。新进入者不仅需要攻克技术，还需要通过多年的客户认证。</p>
+          <p style="margin-top:6px"><strong>瓶颈特征：</strong>极致工艺 + 认证壁垒 | 替代威胁：极低 | 认证周期：5-7年</p>
+        </div>
+      </div>
+    </div>
+    <div class="bn" style="grid-column:1/-1;max-width:650px;justify-self:center;width:100%">
+      <div class="bn-num">05</div>
+      <div>
+        <h4>SOI 绝缘体上硅衬底</h4>
+        <div class="bn-co">Soitec — 法国 · 半导体材料</div>
+        <div class="bn-det">
+          <p>硅光芯片需要在 SOI（Silicon-On-Insulator，绝缘体上硅）晶圆上制造——利用埋氧层实现光波导的低损耗传输。<strong>Soitec 是全球 SOI 晶圆的事实垄断者</strong>，其专有的 Smart Cut™ 技术是行业标准工艺，几乎所有硅光代工厂（包括台积电的硅光平台）都依赖其 SOI 衬底。任何一个硅光芯片设计，从原型到量产，都绕不开 SOI 衬底。Soitec 的客户关系极其粘性，替换成本以年计算。</p>
+          <p style="margin-top:6px"><strong>瓶颈特征：</strong>专利 + 工艺双垄断 | 替代威胁：极低 | 认证周期：5+年</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CPO supply chain diagram -->
+  <div class="svg-wrap">
+    <svg width="1000" height="210" viewBox="0 0 1000 210">
+      <!-- Top: GPU -->
+      <rect x="370" y="10" width="260" height="34" rx="6" fill="#1a1a2e" stroke="#8b949e" stroke-width="1"/>
+      <text x="500" y="32" text-anchor="middle" fill="#8b949e" font-size="10">H100/B200 GPU · AI 超算集群</text>
+
+      <!-- Level 1: CPO module -->
+      <line x1="500" y1="44" x2="500" y2="56" stroke="#8b949e" stroke-width="1"/>
+      <rect x="340" y="58" width="320" height="30" rx="5" fill="#0d1f2d" stroke="#d2991d" stroke-width="1"/>
+      <text x="500" y="78" text-anchor="middle" fill="#d2991d" font-size="10">CPO 共封装光模块 · 光互连</text>
+
+      <!-- Branch down to 5 -->
+      <line x1="500" y1="88" x2="500" y2="98" stroke="#d2991d" stroke-width="1"/>
+      <line x1="80" y1="98" x2="920" y2="98" stroke="#d2991d" stroke-width="1"/>
+      <line x1="80" y1="98" x2="80" y2="108" stroke="#d2991d" stroke-width="1"/>
+      <line x1="290" y1="98" x2="290" y2="108" stroke="#d2991d" stroke-width="1"/>
+      <line x1="500" y1="98" x2="500" y2="108" stroke="#d2991d" stroke-width="1"/>
+      <line x1="710" y1="98" x2="710" y2="108" stroke="#d2991d" stroke-width="1"/>
+      <line x1="920" y1="98" x2="920" y2="108" stroke="#d2991d" stroke-width="1"/>
+
+      <!-- 5 nodes -->
+      <rect x="10" y="110" width="140" height="40" rx="6" fill="#0d2d1f" stroke="#3fb950" stroke-width="1.5"/>
+      <text x="80" y="126" text-anchor="middle" fill="#3fb950" font-size="9" font-weight="600">① 光纤阵列对准</text>
+      <text x="80" y="142" text-anchor="middle" fill="#8b949e" font-size="8">波若威 (FOCI) 🇹🇼</text>
+
+      <rect x="220" y="110" width="140" height="40" rx="6" fill="#0d2d1f" stroke="#3fb950" stroke-width="1.5"/>
+      <text x="290" y="126" text-anchor="middle" fill="#3fb950" font-size="9" font-weight="600">② DFB激光光源</text>
+      <text x="290" y="142" text-anchor="middle" fill="#8b949e" font-size="8">Sivers ($SIVE) 🇸🇪</text>
+
+      <rect x="430" y="110" width="140" height="40" rx="6" fill="#0d2d1f" stroke="#3fb950" stroke-width="1.5"/>
+      <text x="500" y="126" text-anchor="middle" fill="#3fb950" font-size="9" font-weight="600">③ MBE外延设备</text>
+      <text x="500" y="142" text-anchor="middle" fill="#8b949e" font-size="8">Riber ($ALRIB) 🇫🇷</text>
+
+      <rect x="640" y="110" width="140" height="40" rx="6" fill="#0d2d1f" stroke="#3fb950" stroke-width="1.5"/>
+      <text x="710" y="126" text-anchor="middle" fill="#3fb950" font-size="9" font-weight="600">④ 6N-7N红磷</text>
+      <text x="710" y="142" text-anchor="middle" fill="#8b949e" font-size="8">日本化学工业 🇯🇵</text>
+
+      <rect x="850" y="110" width="140" height="40" rx="6" fill="#0d2d1f" stroke="#3fb950" stroke-width="1.5"/>
+      <text x="920" y="126" text-anchor="middle" fill="#3fb950" font-size="9" font-weight="600">⑤ SOI衬底</text>
+      <text x="920" y="142" text-anchor="middle" fill="#8b949e" font-size="8">Soitec 🇫🇷</text>
+
+      <!-- Bottom labels -->
+      <text x="500" y="180" text-anchor="middle" fill="#8b949e" font-size="9">物理不可替代 · 认证周期≥2年 · 市值<$5B · 机构覆盖为零</text>
+      <text x="500" y="196" text-anchor="middle" fill="#8b949e" font-size="9">→ 认知差套利窗口：6-18个月 → 机构覆盖/卖方启动 → 窗口关闭</text>
+    </svg>
+  </div>
+</div>
+
+<!-- 4.2 战绩时间线 -->
+<div class="sec">
+  <div class="sec-title"><span class="num">4.2</span>代表战绩时间线</div>
+  <div class="tl">
+    <div class="tl-item">
+      <div class="tld">Reddit 时期 · 封禁前</div>
+      <div class="tlt">$AXTI — InP 衬底双寡头 · "立名之战"（10倍+）</div>
+      <div class="tlc">在 r/wallstreetbets 以 AleaBito 名义发布对 AXT Inc.（全球唯二的 InP 衬底供应商之一，另一家是日本住友电工）的深度基本面分析。论证 AI 光通信对 InP 衬底的需求即将爆发，而市场完全忽视了这个环节。标的从约 $12 涨至 $104+，但报告被 WSB 版主以"拉高出货"为由删除并永封，成为 Serenity 转战 X 的导火索。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tld">X 时期 · 2024-2025</div>
+      <div class="tlt">$SIVE — CPO 外部激光源 · 最大代表作（~19倍）</div>
+      <div class="tlc">推荐时市值仅 1.3 亿美元，市场上几乎没有任何英文分析覆盖这家瑞典半导体公司。Serenity 基于 CPO 供应链逆向拆解，论证了其高功率 DFB 激光器在 CPO 架构中不可替代的地位。一年内市值突破 23 亿美元。这篇研究被彭博、路透等主流财经媒体引用，标志着 Serenity 从"散户论坛名人"升级为"被机构媒体认可的研究员"。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tld">X 时期 · 2025</div>
+      <div class="tlt">Soitec — 法国 SOI 衬底垄断者 · 单日 +16%</div>
+      <div class="tlc">识别出 Soitec 在硅光芯片供应链中的垄断级地位——其 Smart Cut™ SOI 晶圆几乎是所有硅光代工厂的标配。发布推文后单日暴涨 16%。这是一个典型的"信息已经在公开领域但没有人将其与AI需求关联"的认知差案例。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tld">X 时期 · 2025-2026</div>
+      <div class="tlt">$RPI (树莓派) — AI 智能体的物理底座 · 单日 +40%</div>
+      <div class="tlc">一个看似与 AI 无关的英国微型计算机公司。Serenity 的独特视角：当AI智能体（AI Agents）从云端走向物理世界，需要低成本、可编程的物理硬件底座来运行——树莓派是这个链条中唯一的大规模量产平台。财报后单日暴涨近40%。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tld">截至 2026年5月</div>
+      <div class="tlt">🎯 总战绩：两年 225 倍 · 2026 YTD +4,502%</div>
+      <div class="tlc">累计收益 22,561.99%，自述 23 只持仓 0 亏损。X 平台订阅数一度超越 Elon Musk 登顶全球第一。覆盖美股、瑞典、法国、日本、台湾、英国六个市场。</div>
+    </div>
+  </div>
+</div>
+
+<!-- 4.3 其他投资主线 -->
+<div class="sec">
+  <div class="sec-title"><span class="num">4.3</span>其他投资主线</div>
+  <div class="grid3">
+    <div class="card">
+      <h4>🤖 人形机器人 + 稀土资源</h4>
+      <p>围绕人形机器人产业链中稀土资源的地缘博弈进行布局。核心逻辑：人形机器人的电机和传感器需要的稀土永磁材料，其供应链高度集中于中国，出口管制政策将创造类似CPO的卡脖子节点。</p>
+    </div>
+    <div class="card">
+      <h4>🏭 AI 基础设施隐形冠军</h4>
+      <ul>
+        <li><strong>$VLN</strong> — 车载A-PHY芯片。量化交易程序的代码碰撞导致错误定价，被Serenity识别为"技术套利"机会。</li>
+        <li><strong>$NBIS</strong> — 欧洲最大AI GPU云服务商。在$95区域"深底捕捉"，基于AI推理需求爆发的逻辑。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>🔮 前瞻布局方法论</h4>
+      <p>这些案例的共同模式：<strong>提前6-18个月</strong>识别出某个细分领域的"物理不可替代"节点 → 在机构覆盖为零时建仓 → 等待产业逻辑被市场认知 → 催化剂触发后获得超额收益。</p>
+    </div>
+  </div>
+</div>
+
+<!-- 4.4 核心公式 -->
+<div class="sec">
+  <div class="sec-title"><span class="num">4.4</span>可复用的核心思考公式</div>
+  <p>Serenity 的方法论对普通投资者最大的价值不在"抄作业"（标的本身已过时或已定价），而在于<strong>学习其思维框架并应用于自己的研究</strong>。以下是提炼后的可操作路径：</p>
+
+  <div class="svg-wrap">
+    <svg width="1000" height="140" viewBox="0 0 1000 140">
+      <!-- Step 1 -->
+      <rect x="10" y="30" width="160" height="70" rx="8" fill="#0d2d1f" stroke="#3fb950" stroke-width="2"/>
+      <text x="90" y="56" text-anchor="middle" fill="#3fb950" font-size="11" font-weight="600">❓ 核心问题</text>
+      <text x="90" y="76" text-anchor="middle" fill="#e6edf3" font-size="9">谁是沉默的、</text>
+      <text x="90" y="92" text-anchor="middle" fill="#e6edf3" font-size="9">不可替代的物理开关？</text>
+
+      <line x1="170" y1="65" x2="195" y2="65" stroke="#58a6ff" stroke-width="1.2"/>
+
+      <rect x="200" y="30" width="140" height="70" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.2"/>
+      <text x="270" y="54" text-anchor="middle" fill="#58a6ff" font-size="10" font-weight="600">🔽 画供应链</text>
+      <text x="270" y="72" text-anchor="middle" fill="#8b949e" font-size="9">从终端向下</text>
+      <text x="270" y="88" text-anchor="middle" fill="#8b949e" font-size="9">完整BOM树</text>
+
+      <line x1="340" y1="65" x2="365" y2="65" stroke="#58a6ff" stroke-width="1.2"/>
+
+      <rect x="370" y="30" width="140" height="70" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.2"/>
+      <text x="440" y="54" text-anchor="middle" fill="#58a6ff" font-size="10" font-weight="600">🔍 找瓶颈</text>
+      <text x="440" y="72" text-anchor="middle" fill="#8b949e" font-size="9">最难扩产/替代</text>
+      <text x="440" y="88" text-anchor="middle" fill="#8b949e" font-size="9">认证+良率壁垒</text>
+
+      <line x1="510" y1="65" x2="535" y2="65" stroke="#58a6ff" stroke-width="1.2"/>
+
+      <rect x="540" y="30" width="140" height="70" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.2"/>
+      <text x="610" y="54" text-anchor="middle" fill="#58a6ff" font-size="10" font-weight="600">📊 找证据</text>
+      <text x="610" y="72" text-anchor="middle" fill="#8b949e" font-size="9">财报>专利</text>
+      <text x="610" y="88" text-anchor="middle" fill="#8b949e" font-size="9">>招聘>AI推演</text>
+
+      <line x1="680" y1="65" x2="705" y2="65" stroke="#58a6ff" stroke-width="1.2"/>
+
+      <rect x="710" y="30" width="120" height="70" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.2"/>
+      <text x="770" y="54" text-anchor="middle" fill="#58a6ff" font-size="10" font-weight="600">🛡️ 做风控</text>
+      <text x="770" y="72" text-anchor="middle" fill="#8b949e" font-size="9">列出反方表</text>
+      <text x="770" y="88" text-anchor="middle" fill="#8b949e" font-size="9">错了错在哪？</text>
+
+      <line x1="830" y1="65" x2="855" y2="65" stroke="#58a6ff" stroke-width="1.2"/>
+
+      <rect x="860" y="30" width="125" height="70" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.2"/>
+      <text x="922" y="54" text-anchor="middle" fill="#58a6ff" font-size="10" font-weight="600">📐 仓位匹配</text>
+      <text x="922" y="72" text-anchor="middle" fill="#8b949e" font-size="9">研究深度</text>
+      <text x="922" y="88" text-anchor="middle" fill="#8b949e" font-size="9">决定仓位大小</text>
+    </svg>
+  </div>
+</div>
+
+<!-- 4.5 对普通投资者的启示 -->
+<div class="sec">
+  <div class="sec-title"><span class="num">4.5</span>对普通投资者的启示与可操作建议</div>
+
+  <blockquote class="bq">
+    🎯 <strong>核心思维转变：</strong>从"什么股票会涨？" → <strong>"在这个系统里，谁是那个沉默的、不可替代的物理开关？"</strong>
+  </blockquote>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>✅ 可以学习的</h4>
+      <ul>
+        <li><strong>问对问题：</strong>在研究任何科技趋势时，问"谁是不可替代的？"而不是"谁最热门？"</li>
+        <li><strong>向下钻一层：</strong>知道NVDA做GPU → 再问GPU需要什么？→ 再问那个"什么"需要什么？每一层都是机会。</li>
+        <li><strong>用AI做魔鬼代言人：</strong>将你的投资逻辑输入LLM，命令它"找到所有可能出错的地方"。</li>
+        <li><strong>等待认知差收敛：</strong>买在"没人知道"，卖在"人人知道"——不是卖在最高点。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>⚠️ 不可盲目复制的</h4>
+      <ul>
+        <li><strong>微型股流动性陷阱：</strong>不要用大资金复制小盘策略，成交量可能不够你退出。</li>
+        <li><strong>依赖他人研究：</strong>Serenity发布推文后价格往往已跳升，"抄作业"的窗口已经关闭。</li>
+        <li><strong>忽视幸存者偏差：</strong>225倍发生在AI超级牛市，同样的方法在熊市可能结果完全不同。</li>
+        <li><strong>单一路径风险：</strong>所有鸡蛋放在"CPO是唯一路线"这个篮子里，散户无法像她一样做跨技术路线对冲。</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div><!-- /.container -->
+
+<div class="foot">
+  <p>基于公开信息系统性整理 · 2026年6月 · <strong>仅供学习参考，不构成任何投资建议</strong></p>
+  <p style="margin-top:6px">数据来源：ChainCatcher · 雪球 · LongPort · 富途牛牛 · GitHub (leslieyeo/serenity-reply, yan-labs/serenity-aleabitoreddit) · X (@aleabitoreddit)</p>
+  <p style="margin-top:10px;color:var(--red);font-size:.8em">⚠️ 免责声明：Serenity的超高收益出现在2023-2026年AI单边超级牛市背景下，幸存者偏差不可忽视。市场有风险，投资需谨慎。历史收益不代表未来表现。本文所有内容仅为对公开信息的系统性梳理，不构成投资建议，不代表作者对任何标的的推荐或看空立场。</p>
+</div>
+
+</body>
+</html>
